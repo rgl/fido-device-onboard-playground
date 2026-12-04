@@ -140,7 +140,7 @@ docker compose exec --no-tty manufacturer \
     print \
     /dev/stdin \
     <<<"$DEVICE_VOUCHER"
-docker compose exec manufacturer \
+docker compose exec owner \
     curl \
         --silent \
         --show-error \

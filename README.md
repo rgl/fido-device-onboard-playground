@@ -2,7 +2,7 @@
 
 My [fido-device-onboard go-fdo-server](https://github.com/fido-device-onboard/go-fdo-server) Playground.
 
-**NB** This targets [go-fdo-server 9469c980914f3fdb5ab86b10620e852ea2951e8a (2026-10-08T12:16:37.000Z)](https://github.com/fido-device-onboard/go-fdo-server/tree/9469c980914f3fdb5ab86b10620e852ea2951e8a).
+**NB** This targets [go-fdo-server 944858334c01824fb53d2f2b17cca4cf5f905ae1 (2026-10-23T11:51:21.000Z)](https://github.com/fido-device-onboard/go-fdo-server/tree/944858334c01824fb53d2f2b17cca4cf5f905ae1).
 
 # Usage
 

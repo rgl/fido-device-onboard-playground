@@ -1,33 +1,33 @@
-# syntax=docker.io/docker/dockerfile:1.28
+# syntax=docker.io/docker/dockerfile:1.29
 
 # see https://github.com/fido-device-onboard/go-fdo-server
-# see https://github.com/fido-device-onboard/go-fdo-server/tree/9469c980914f3fdb5ab86b10620e852ea2951e8a # 2026-10-08T12:16:37.000Z
-FROM golang:1.27.2-trixie AS build
+# see https://github.com/fido-device-onboard/go-fdo-server/tree/944858334c01824fb53d2f2b17cca4cf5f905ae1 # 2026-10-23T11:51:21.000Z
+FROM golang:1.27.4-trixie AS build
 RUN <<RUN_EOF
 #!/bin/bash
 set -euxo pipefail
 curl --fail --show-error https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key >/etc/apt/trusted.gpg.d/deb.nodesource.com.gpg
 # see https://wiki.debian.org/DebianRepository/Format
-# see node 24.x: https://deb.nodesource.com/node_24.x/dists/nodistro/Release
-# see node 24.x: https://deb.nodesource.com/node_24.x/dists/nodistro/main/binary-amd64/Packages
+# see node 26.x: https://deb.nodesource.com/node_26.x/dists/nodistro/Release
+# see node 26.x: https://deb.nodesource.com/node_26.x/dists/nodistro/main/binary-amd64/Packages
 cat >/etc/apt/sources.list.d/deb.nodesource.com.sources <<EOF
 Types: deb
-URIs: https://deb.nodesource.com/node_24.x
+URIs: https://deb.nodesource.com/node_26.x
 Suites: nodistro
 Components: main
 Signed-By: /etc/apt/trusted.gpg.d/deb.nodesource.com.gpg
 EOF
 apt-get update
 apt-get install -y --no-install-recommends \
-    nodejs=24.21.0-*
+    nodejs=26.14.0-*
 RUN_EOF
 WORKDIR /src
-RUN curl -L https://github.com/fido-device-onboard/go-fdo-server/archive/9469c980914f3fdb5ab86b10620e852ea2951e8a.tar.gz | tar xz --strip-components=1
+RUN curl -L https://github.com/fido-device-onboard/go-fdo-server/archive/944858334c01824fb53d2f2b17cca4cf5f905ae1.tar.gz | tar xz --strip-components=1
 RUN make build
 
 # see https://github.com/mmartinv/go-fdo-tool
 # see https://github.com/mmartinv/go-fdo-tool/tree/7b2014534039611ed854178b7368dd2fcd210a2c # 2026-07-20T05:39:53.000Z
-FROM golang:1.27.2-trixie AS build-go-fdo-tool
+FROM golang:1.27.4-trixie AS build-go-fdo-tool
 WORKDIR /src
 RUN curl -L https://github.com/mmartinv/go-fdo-tool/archive/7b2014534039611ed854178b7368dd2fcd210a2c.tar.gz | tar xz --strip-components=1
 RUN go build -o go-fdo-tool -ldflags="-w -s" -trimpath

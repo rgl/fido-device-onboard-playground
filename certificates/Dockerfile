@@ -1,4 +1,4 @@
-# syntax=docker.io/docker/dockerfile:1.28
+# syntax=docker.io/docker/dockerfile:1.29
 
 FROM debian:trixie-slim
 RUN <<EOF

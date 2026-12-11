@@ -2,7 +2,7 @@
 
 # see https://github.com/fido-device-onboard/go-fdo-server
 # see https://github.com/fido-device-onboard/go-fdo-server/tree/944858334c01824fb53d2f2b17cca4cf5f905ae1 # 2026-10-23T11:51:21.000Z
-FROM golang:1.27.4-trixie AS build
+FROM golang:1.27.5-trixie AS build
 RUN <<RUN_EOF
 #!/bin/bash
 set -euxo pipefail
@@ -19,7 +19,7 @@ Signed-By: /etc/apt/trusted.gpg.d/deb.nodesource.com.gpg
 EOF
 apt-get update
 apt-get install -y --no-install-recommends \
-    nodejs=26.14.0-*
+    nodejs=26.15.0-*
 RUN_EOF
 WORKDIR /src
 RUN curl -L https://github.com/fido-device-onboard/go-fdo-server/archive/944858334c01824fb53d2f2b17cca4cf5f905ae1.tar.gz | tar xz --strip-components=1
@@ -27,7 +27,7 @@ RUN make build
 
 # see https://github.com/mmartinv/go-fdo-tool
 # see https://github.com/mmartinv/go-fdo-tool/tree/7b2014534039611ed854178b7368dd2fcd210a2c # 2026-07-20T05:39:53.000Z
-FROM golang:1.27.4-trixie AS build-go-fdo-tool
+FROM golang:1.27.5-trixie AS build-go-fdo-tool
 WORKDIR /src
 RUN curl -L https://github.com/mmartinv/go-fdo-tool/archive/7b2014534039611ed854178b7368dd2fcd210a2c.tar.gz | tar xz --strip-components=1
 RUN go build -o go-fdo-tool -ldflags="-w -s" -trimpath
